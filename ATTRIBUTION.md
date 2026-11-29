@@ -18,7 +18,8 @@ This project transforms and enhances the MinhQND data with additional example se
 - Local IPA backfill and database-wide pronunciation audit, resolving all missing English IPAs (100% coverage) using a safe G2P pipeline (lemmatization, affix stripping, and compound-word part-joining, backed by `g2p_en` neural fallback and an Oxford-compliant ARPAbet-to-IPA mapper).
 - **Headword validation and correction:** Used [OVDP (Open Vietnamese Dictionary Project)](https://sourceforge.net/projects/ovdp/) as reference to correct over 15,000 corrupted English headwords, including plural-to-singular normalization and common spelling errors (e.g., y → i)
 - **Vocabulary & Idiom Enrichment:** Enriched the database with essential Starter Set vocabulary, over 1,350 common idioms, over 3,000 phrasal verbs, and core verb clusters (*make, get, look, come, take, put, turn, give, keep, bring, go, run, set, call, break, fall, hold*), complete with natural Vietnamese translations, Oxford IPA, and examples.
-- Database optimization: removed invalid words, orphaned definitions, double-word/ordinal entries, noise words, unused columns, standardized pronunciations, and applied VACUUM (database now ~42 MB from the original 170 MB)
+- **General Physics Vocabulary:** Integrated 2,858 reviewed headword–POS–sense records from Skypedia’s QuickVocab Phase 5, with Vietnamese meanings, IPA and original English examples. Source and changes are recorded in the [integration report](data/physics/integration_report.md).
+- Database optimization: removed invalid words, orphaned definitions, double-word/ordinal entries, noise words, unused columns, standardized pronunciations, and applied VACUUM (current database ~42.9 MiB, original file ~170 MB)
 - Repository creation and documentation
 
 This version builds upon and enhances the upstream sources through data curation, validation, and transformation into a comprehensive, queryable SQLite database.
@@ -85,7 +86,7 @@ This dataset has undergone:
 - **IPA fix:** Corrected IPA data from the original minhqnd source and resolved all missing English IPAs to achieve 100.0% coverage database-wide using a custom G2P neural-fallback pipeline.
 - **Enrichment:** Addition and enhancement of example sentences for educational use (upgraded 18,636 fragment examples to complete sentences containing exact headwords)
 - **Formatting:** Normalization for SQLite storage and efficient querying
-- **Optimization:** Removed invalid words and orphaned definitions, double-word/ordinal entries, standardized pronunciations, dropped unused columns and analysis tables, VACUUM applied (database now ~42 MB from the original 170 MB)
+- **Optimization:** Removed invalid words and orphaned definitions, double-word/ordinal entries, standardized pronunciations, dropped unused columns and analysis tables, VACUUM applied (current database ~42.9 MiB, original file ~170 MB)
 
 ### Example Sentences
 

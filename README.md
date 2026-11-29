@@ -2,7 +2,7 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-**Cơ sở dữ liệu từ điển tiếng Anh – tiếng Việt ngoại tuyến (offline) và miễn phí** với 104,829 từ và cụm từ tiếng Anh cùng 158,307 định nghĩa chi tiết. Đặc biệt tối ưu với **100% định nghĩa có câu ví dụ và 100% độ bao phủ phát âm IPA**, kích thước siêu nhẹ chỉ khoảng 42.2 MB, không cần kết nối internet.
+**Cơ sở dữ liệu từ điển tiếng Anh – tiếng Việt ngoại tuyến (offline) và miễn phí** với 106,555 từ và cụm từ tiếng Anh cùng 160,139 định nghĩa chi tiết. Đặc biệt tối ưu với **100% cặp từ–định nghĩa có câu ví dụ và 100% độ bao phủ phát âm IPA**, kích thước siêu nhẹ chỉ khoảng 42.9 MiB, không cần kết nối internet.
 
 Giải pháp hoàn hảo cho các ứng dụng học từ vựng (flashcards), dự án xử lý ngôn ngữ tự nhiên (NLP), AI, và tích hợp mobile/web app.
 
@@ -14,27 +14,29 @@ Giải pháp hoàn hảo cho các ứng dụng học từ vựng (flashcards), d
 ![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue)
 
 > [!IMPORTANT]
-> **Điểm khác biệt cốt lõi:** Phiên bản này được làm phong phú hoàn toàn với tổng cộng **175,735 câu ví dụ chuẩn** cho TẤT CẢ các định nghĩa (đã nâng cấp và thay thế 18,636 ví dụ từ dạng mảnh/cụm từ thành các câu hoàn chỉnh chứa chính xác từ mục từ), làm giàu toàn diện phrasal verbs, idioms và các cụm động từ cốt lõi, sửa đổi nhiều lỗi mục từ và giải quyết triệt để các lỗi phiên âm IPA. Ngoài ra, tệp SQLite được tối ưu hóa chỉ còn khoảng 42.2 MB.
+> **Điểm khác biệt cốt lõi:** Phiên bản này được làm phong phú hoàn toàn với tổng cộng **177,683 câu ví dụ** cho tất cả các cặp từ–định nghĩa (đã nâng cấp và thay thế 18,636 ví dụ từ dạng mảnh/cụm từ thành các câu hoàn chỉnh chứa chính xác từ mục từ), làm giàu toàn diện phrasal verbs, idioms và các cụm động từ cốt lõi, sửa đổi nhiều lỗi mục từ và bổ sung phiên âm IPA còn thiếu. Ngoài ra, tệp SQLite được tối ưu hóa chỉ còn khoảng 42.9 MiB.
 
 ---
 
 ## ✨ Tính Năng Nổi Bật
 
-- 📚 **104,829 từ và cụm từ tiếng Anh** với định nghĩa tiếng Việt đầy đủ.
-- 🔤 **158,307 định nghĩa tiếng Việt** chính xác.
-- 🔊 **108,776 phiên âm IPA** trên tất cả các từ (độ bao phủ IPA đạt 100%).
-- 💬 **175,735 câu ví dụ** (độ bao phủ 100% - mỗi định nghĩa đều có ít nhất 1 câu ví dụ chuẩn chứa chính xác từ mục từ).
-- 🚀 **Siêu nhẹ (42.2 MB)**: Dễ dàng tích hợp vào các ứng dụng di động.
+- 📚 **106,555 từ và cụm từ tiếng Anh** với định nghĩa tiếng Việt đầy đủ.
+- 🔤 **160,139 định nghĩa tiếng Việt** chính xác.
+- 🔊 **110,506 phiên âm IPA** trên tất cả các từ (độ bao phủ IPA đạt 100%).
+- 💬 **177,683 câu ví dụ** (độ bao phủ 100% - mỗi cặp từ–định nghĩa có một câu ví dụ).
+- 🚀 **Siêu nhẹ (42.9 MiB)**: Dễ dàng tích hợp vào các ứng dụng di động.
 - 📦 **Không phụ thuộc**: Tương thích mọi ngôn ngữ lập trình (Python, Node.js, C#, Java, Flutter...).
 - 🔓 **100% Ngoại tuyến (Offline)**: Không cần gọi API hoặc kết nối internet.
-- ✅ **Chất lượng Production**: Đã qua kiểm tra chính tả, xác thực từ, loại bỏ trùng lặp và không chứa các từ không hợp lệ hoặc các định nghĩa không còn sử dụng.
+- ✅ **Chất lượng Production**: Đã qua kiểm tra chính tả, biên tập dữ liệu và kiểm tra tính toàn vẹn của SQLite.
+
+Đợt làm giàu từ vựng vật lý đại cương tích hợp **2.858 bản ghi theo mục từ, từ loại và nghĩa** thuộc 39 chủ đề. Đợt này bổ sung **1.666 mục từ chính**, **1.880 nghĩa vật lý** và sửa **70 nghĩa hiện có**. Các biến thể chính tả bổ sung thêm **60 mục từ**, **68 nghĩa** và sửa thêm **11 nghĩa**. Phạm vi gồm cơ học, sóng và dao động, nhiệt động lực học, điện và từ, quang học, vật lý lượng tử và thuyết tương đối, vật lý nguyên tử và hạt nhân, vật liệu và bán dẫn, cùng vật lý thực nghiệm. Xem [báo cáo tích hợp](data/physics/integration_report.md).
 
 ## 📊 Thống Kê Dữ Liệu
 
-- **Cặp từ-định nghĩa:** 175,735
-- **Câu ví dụ:** 175,735 (độ bao phủ 100%)
-- **Phiên âm IPA:** 108,776 (độ bao phủ 100%, 0 bản ghi bị thiếu)
-- **Kích thước CSDL:** khoảng 42.2 MB
+- **Cặp từ-định nghĩa:** 177,683
+- **Câu ví dụ:** 177,683 (độ bao phủ 100%)
+- **Phiên âm IPA:** 110,506 (độ bao phủ 100%, 0 bản ghi bị thiếu)
+- **Kích thước CSDL:** khoảng 42.9 MiB
 
 > [!TIP]
 > Xem thêm tại [`stats.md`](stats.md) để biết chi tiết quá trình làm sạch dữ liệu và tối ưu hóa database.
@@ -61,7 +63,7 @@ Xem [`ATTRIBUTION.md`](ATTRIBUTION.md) để đọc đầy đủ các giấy ph�
 
 ## 🚀 Tải Xuống
 
-Chỉ cần tải xuống file cơ sở dữ liệu `dictionary_en_vi.db` trong repo.
+Chỉ cần tải xuống [tệp cơ sở dữ liệu `dictionary_en_vi.db`](dictionary_en_vi.db) trong repo.
 
 ```bash
 # Cài đặt sqlite3 nếu máy bạn chưa có

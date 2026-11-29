@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-**Offline and Free English-Vietnamese dictionary database** featuring 104,829 English words and expressions along with 158,307 detailed definitions. Specially optimized with **100% example sentence coverage and 100% IPA coverage**, an ultra-lightweight size of about 42.2 MB, and requires zero internet connection.
+**Offline and Free English-Vietnamese dictionary database** featuring 106,555 English words and expressions along with 160,139 detailed definitions. Specially optimized with **100% example sentence coverage and 100% IPA coverage**, an ultra-lightweight size of about 42.9 MiB, and requires zero internet connection.
 
 The perfect solution for vocabulary learning apps (flashcards), Natural Language Processing (NLP) projects, AI training, and mobile/web app integration.
 
@@ -14,27 +14,29 @@ The perfect solution for vocabulary learning apps (flashcards), Natural Language
 ![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-blue)
 
 > [!IMPORTANT]
-> **Core Difference:** This version is fully enriched with **175,735 standard example sentences** for ALL definitions (including 18,636 fragment examples upgraded to complete, exact-headword sentences), corrects numerous entries, comprehensive enrichment of high-frequency phrasal verbs, idioms, and core verb clusters, and resolves all IPA errors. Additionally, we optimized the SQLite file size to just about 42.2 MB.
+> **Core Difference:** This version is fully enriched with **177,683 example sentences** across all word-definition pairs (including 18,636 fragment examples upgraded to complete, exact-headword sentences), corrects numerous entries, comprehensive enrichment of high-frequency phrasal verbs, idioms, and core verb clusters, and fills gaps in IPA coverage. Additionally, we optimized the SQLite file size to just about 42.9 MiB.
 
 ---
 
 ## ✨ Key Features
 
-- 📚 **104,829 English words & phrases** with full Vietnamese definitions.
-- 🔤 **158,307 accurate Vietnamese definitions**.
-- 🔊 **108,776 IPA pronunciations** on all words (100% IPA coverage).
-- 💬 **175,735 example sentences** (100% coverage - every definition has at least one complete example sentence with exact headword).
-- 🚀 **Ultra-lightweight (42.2 MB)**: Easy to embed into mobile applications.
+- 📚 **106,555 English words & phrases** with full Vietnamese definitions.
+- 🔤 **160,139 accurate Vietnamese definitions**.
+- 🔊 **110,506 IPA pronunciations** on all words (100% IPA coverage).
+- 💬 **177,683 example sentences** (100% coverage - one example per word-definition pair).
+- 🚀 **Ultra-lightweight (42.9 MiB)**: Easy to embed into mobile applications.
 - 📦 **Zero dependencies**: Compatible with any programming language (Python, Node.js, C#, Java, Flutter...).
 - 🔓 **100% Offline**: No API calls or internet required.
-- ✅ **Production-ready**: Spell-checked, validated, deduplicated, and free of invalid entries or orphaned definitions.
+- ✅ **Production-ready**: Spell-checked, curated, and verified with SQLite integrity checks.
+
+The general physics enrichment integrates **2,858 headword–POS–sense records** across 39 topics. It adds **1,666 primary headwords**, **1,880 physics senses**, and corrects **70 existing meanings**. Spelling variants account for a further **60 headwords**, **68 senses**, and **11 meaning corrections**. Topics include mechanics, waves and oscillations, thermodynamics, electricity and magnetism, optics, quantum physics and relativity, atomic and nuclear physics, materials and semiconductors, and experimental physics. See the [integration report](data/physics/integration_report.md).
 
 ## 📊 Data Statistics
 
-- **Word-Definition Pairs:** 175,735
-- **Example Sentences:** 175,735 (100% coverage)
-- **IPA Pronunciations:** 108,776 (100% coverage, 0 missing records)
-- **Database Size:** about 42.2 MB
+- **Word-Definition Pairs:** 177,683
+- **Example Sentences:** 177,683 (100% coverage)
+- **IPA Pronunciations:** 110,506 (100% coverage, 0 missing records)
+- **Database Size:** about 42.9 MiB
 
 > [!TIP]
 > See [`stats.md`](stats.md) for detailed information on the data cleaning and optimization process.
@@ -61,7 +63,7 @@ See [`ATTRIBUTION.md`](ATTRIBUTION.md) for full licensing details.
 
 ## 🚀 Download
 
-Simply download the `dictionary_en_vi.db` database file from the repository.
+Simply download the [`dictionary_en_vi.db` database file](dictionary_en_vi.db) from the repository.
 
 ```bash
 # Install sqlite3 if you don't have it

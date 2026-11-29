@@ -47,7 +47,9 @@ CREATE TABLE definitions (
 -- Columns:
 --   id: Unique identifier for the definition
 --   definition: The Vietnamese translation/definition
---   pos: Part of speech (N: noun, V: verb, A: adjective, D: adverb, idiom, etc.)
+--   pos: Part of speech (N: noun, V: verb, A: adjective, E: preposition).
+--        Physics senses also use adv, phrase, abbrev, and prefix.
+--        Legacy POS labels (such as D and idiom) still occur.
 --   sub_pos: Subcategory of part of speech if applicable
 --   definition_lang: Language code of the definition (default: 'vi' for Vietnamese)
 --
@@ -73,7 +75,8 @@ CREATE TABLE word_definitions (
 --   id: Unique identifier for the relationship
 --   word_id: Reference to a word in the words table
 --   definition_id: Reference to a definition in the definitions table
---   example: Full example sentence using the exact word/phrase
+--   example: English sentence illustrating the sense of this word.
+--            Spelling variants may share the canonical spelling's example.
 --
 -- Indexes:
 --   idx_word_definitions_word_id: For efficient word lookups
@@ -98,7 +101,7 @@ CREATE TABLE pronunciations (
 
 -- Columns:
 --   id: Unique identifier for the pronunciation
---   word_id: Reference to a word in the words table
+--   word_id: Reference to a word in the words table. Multiple IPA rows can cover dialects or senses.
 --   ipa: IPA (International Phonetic Alphabet) transcription
 --   region: Pronunciation region/dialect (e.g., 'BrE', 'NAmE', 'UK', 'US')
 --
