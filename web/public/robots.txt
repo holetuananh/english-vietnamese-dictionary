@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skypediacode.github.io/english-vietnamese-dictionary/sitemap.xml

@@ -19,3 +19,10 @@ tmp/
 update_stats.py
 update_readmes.py
 note.md
+prompt.md
+
+# Website build output (deployed by GitHub Actions, not committed)
+web/node_modules/
+web/dist/
+web/.cache/
+__pycache__/

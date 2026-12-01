@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English–Vietnamese Dictionary | Free Online Dictionary with IPA &amp; Examples</title>
+<meta name="description" content="Free English–Vietnamese online dictionary (Từ điển Anh–Việt) with {{WORDS_SHORT}} entries: Vietnamese definitions, IPA pronunciation, parts of speech, example sentences, and an open-source SQLite database.">
+<link rel="canonical" href="{{SITE}}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English–Vietnamese Dictionary">
+<meta property="og:title" content="English–Vietnamese Dictionary · Từ điển Anh–Việt">
+<meta property="og:description" content="Free online English–Vietnamese dictionary with Vietnamese definitions, IPA pronunciation and example sentences. Open-source SQLite database.">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="English–Vietnamese Dictionary — Từ điển Anh–Việt with IPA and examples">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="English–Vietnamese Dictionary · Từ điển Anh–Việt">
+<meta name="twitter:description" content="Free online English–Vietnamese dictionary with Vietnamese definitions, IPA pronunciation and example sentences.">
+<meta name="twitter:image" content="{{SITE}}og-image.png">
+<meta name="twitter:image:alt" content="English–Vietnamese Dictionary — Từ điển Anh–Việt with IPA and examples">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>{{CSS}}</style>
+<script type="application/ld+json">{{JSONLD}}</script>
+<script type="application/json" id="app-config">{{CONFIG}}</script>
+<script type="module" src="{{APP_JS}}"></script>
+</head>
+<body>
+<a class="skip" href="#q">Skip to search</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="English–Vietnamese Dictionary home">
+      <img src="favicon.svg" width="28" height="28" alt="">
+      <span>EV Dictionary <span class="brand-vi" lang="vi">Từ điển Anh–Việt</span></span>
+    </a>
+    <nav class="tools" aria-label="Site">
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a class="icon-btn" href="{{REPO}}" aria-label="Source code and database on GitHub" title="GitHub repository">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero">
+    <h1>English–Vietnamese Dictionary</h1>
+    <p class="tagline"><span lang="vi">Từ điển Anh–Việt</span> · Vietnamese definitions, IPA pronunciation and example sentences</p>
+  </div>
+
+  <form id="search" class="search" role="search" action="./" method="get" autocomplete="off">
+    <label class="visually-hidden" for="q">Look up an English word or phrase</label>
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" autocorrect="off"
+      placeholder="Look up an English word or phrase…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" maxlength="120">
+    <button id="clear" class="clear" type="button" aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="go" type="submit">Search</button>
+    <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+  </form>
+  <p id="net" class="net" hidden>You are offline. Look-ups need the downloaded dictionary.</p>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <div id="result" class="result" aria-live="polite"></div>
+
+  <div id="intro" class="intro">
+    <section class="try" aria-labelledby="try-h">
+      <h2 id="try-h" class="visually-hidden">Try these entries</h2>
+      <p>Try:
+        <a href="?q=beautiful" data-q="beautiful">beautiful</a>
+        <a href="?q=give+up" data-q="give up">give up</a>
+        <a href="?q=piece+of+cake" data-q="piece of cake">piece of cake</a>
+        <a href="?q=serendipity" data-q="serendipity">serendipity</a>
+        <a href="?q=record" data-q="record">record</a>
+        <a href="?q=photon" data-q="photon">photon</a>
+      </p>
+    </section>
+
+    <div class="cols">
+      <section aria-labelledby="about-h">
+        <h2 id="about-h">A free online English–Vietnamese dictionary</h2>
+        <p>Look up {{WORDS}} English words, phrasal verbs and idioms and get their Vietnamese meanings. Every entry includes an IPA pronunciation, and every sense has an English example sentence. The dictionary runs entirely in your browser: there is no sign-up, no advertising and no tracking.</p>
+        <ul class="features">
+          <li><strong>Vietnamese definitions</strong> grouped by part of speech (noun, verb, adjective…)</li>
+          <li><strong>IPA pronunciation</strong> for every headword, with British and American audio where your browser provides voices</li>
+          <li><strong>Example sentences</strong> for all {{SENSES}} word senses</li>
+          <li><strong>Phrasal verbs and idioms</strong>: {{MULTIWORD}} multi-word expressions such as <a href="?q=look+forward+to" data-q="look forward to">look forward to</a></li>
+          <li><strong>Instant autocomplete</strong> and shareable links to every entry</li>
+          <li><strong>Offline use</strong>: optionally save the whole dictionary on your device</li>
+        </ul>
+      </section>
+
+      <section lang="vi" aria-labelledby="vi-h">
+        <h2 id="vi-h">Từ điển Anh–Việt online miễn phí</h2>
+        <p>Tra cứu nghĩa tiếng Việt của {{WORDS}} từ, cụm động từ và thành ngữ tiếng Anh. Mỗi mục từ có phiên âm IPA, từ loại và câu ví dụ tiếng Anh cho từng nghĩa. Từ điển chạy hoàn toàn trên trình duyệt, không cần đăng ký, không quảng cáo và có thể tải về để dùng ngoại tuyến (offline).</p>
+        <p>Toàn bộ dữ liệu là <strong>cơ sở dữ liệu từ điển Anh–Việt</strong> mã nguồn mở định dạng SQLite, miễn phí cho người học, giáo viên và lập trình viên.</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="dev-h">
+      <h2 id="dev-h">Open-source English–Vietnamese SQLite database</h2>
+      <p>The data behind this site is a free, open-source dictionary database in standard SQLite&nbsp;3 format ({{SOURCE_MB}}). Use it in mobile apps, flashcard and spaced-repetition tools, browser extensions, or natural language processing projects, with any language that can read SQLite.</p>
+      <pre class="code" lang="en"><code>SELECT d.pos, d.definition, wd.example
+FROM words w
+JOIN word_definitions wd ON wd.word_id = w.id
+JOIN definitions d ON d.id = wd.definition_id
+WHERE w.word = 'beautiful';</code></pre>
+      <p class="links">
+        <a class="btn" href="{{DB_DOWNLOAD}}">Download the SQLite database</a>
+        <a href="{{REPO}}#readme">Schema, SQL examples and documentation on GitHub</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="who-h">
+      <h2 id="who-h">Who it is for</h2>
+      <dl class="who">
+        <div><dt>Learners</dt><dd>Check meanings, pronunciation and real usage while reading or writing English.</dd></div>
+        <div><dt>Teachers</dt><dd>Share a direct link to any entry with students.</dd></div>
+        <div><dt>Developers</dt><dd>Build dictionary, vocabulary and language-learning apps on an openly licensed dataset.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section id="offline" class="offline" aria-labelledby="offline-h" hidden>
+    <h2 id="offline-h">Offline dictionary</h2>
+    <p id="offline-text"></p>
+    <progress id="offline-progress" max="100" value="0" hidden></progress>
+    <div class="offline-actions">
+      <button id="offline-btn" class="btn" type="button">Download for offline use</button>
+      <button id="offline-remove" class="btn btn-quiet" type="button" hidden>Remove offline data</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <dl class="stats" aria-label="Dictionary statistics">
+      <div><dt>Entries</dt><dd>{{WORDS}}</dd></div>
+      <div><dt>Senses</dt><dd>{{SENSES}}</dd></div>
+      <div><dt>Example sentences</dt><dd>{{EXAMPLES}}</dd></div>
+      <div><dt>IPA pronunciations</dt><dd>{{PRONS}}</dd></div>
+    </dl>
+    <p>Data licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Based on the <a href="https://github.com/minhqnd/dictionary">MinhQND Dictionary</a> (Wiktionary, Hồ Ngọc Đức’s Vietnamese Dictionary Project and other open sources); see <a href="{{REPO}}/blob/main/ATTRIBUTION.md">full attribution</a>.</p>
+    <p><a href="{{REPO}}">GitHub repository</a> · <a href="{{DB_DOWNLOAD}}">Download database</a> · <a href="{{REPO}}/issues">Report an issue</a> · Data updated {{DATA_DATE}}</p>
+  </div>
+</footer>
+</body>
+</html>
