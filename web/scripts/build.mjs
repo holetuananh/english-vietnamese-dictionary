@@ -53,10 +53,20 @@ function copyHashed(src, base, ext, transform = (b) => b) {
   write(name, buf);
   return name;
 }
-// The upstream worker logs every HTTP request with console.log; silence that
-// (worker scope only; warnings and errors are kept).
-const workerPath = copyHashed(path.join(httpvfs, 'sqlite.worker.js'), 'sqlite.worker', '.js',
-  (b) => Buffer.concat([Buffer.from('console.log=function(){};\n'), b]));
+// Two small, asserted patches to the pinned sql.js-httpvfs 0.8.12 worker:
+// 1. GitHub Pages gzips the database for plain requests, so the HEAD request the
+//    worker uses to learn the file size reports the *compressed* length. Let the
+//    "full" server mode accept a known `databaseLengthBytes`, as "chunked" mode
+//    already does. Range requests are unaffected: browsers send them with
+//    `Accept-Encoding: identity`, as the Fetch standard requires.
+// 2. The worker logs every HTTP request with console.log; silence that (worker
+//    scope only; warnings and errors are kept).
+const LENGTH_FROM = 'fileLength:"chunked"===e.serverMode?e.databaseLengthBytes:void 0';
+const workerPath = copyHashed(path.join(httpvfs, 'sqlite.worker.js'), 'sqlite.worker', '.js', (b) => {
+  const src = b.toString('utf8');
+  if (!src.includes(LENGTH_FROM)) throw new Error('sql.js-httpvfs worker changed: fileLength patch does not apply');
+  return Buffer.from(`console.log=function(){};\n${src.replace(LENGTH_FROM, 'fileLength:e.databaseLengthBytes')}`);
+});
 const wasmPath = copyHashed(path.join(httpvfs, 'sql-wasm.wasm'), 'sql-wasm', '.wasm');
 
 // 3. Application bundle
@@ -165,6 +175,7 @@ const jsonld = {
 const config = {
   db: dbPath,
   dbBytes: meta.bytes,
+  dbGzipBytes: meta.gzipBytes,
   worker: workerPath,
   wasm: wasmPath,
   sw: 'sw.js',

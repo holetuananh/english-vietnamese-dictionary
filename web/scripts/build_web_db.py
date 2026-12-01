@@ -21,6 +21,7 @@ Writes ``<out_dir>/dict-<hash>.sqlite3`` and ``<out_dir>/dict-meta.json``.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -128,7 +129,10 @@ def main(src_path: str, out_dir: str) -> None:
     out.close()
 
     with open(tmp_path, "rb") as f:
-        digest = hashlib.sha256(f.read()).hexdigest()[:12]
+        raw = f.read()
+    digest = hashlib.sha256(raw).hexdigest()[:12]
+    # GitHub Pages serves this file gzip-compressed to full (non-Range) downloads.
+    gzip_bytes = len(gzip.compress(raw, compresslevel=6))
     name = f"dict-{digest}.sqlite3"
     final_path = os.path.join(out_dir, name)
     for old in os.listdir(out_dir):
@@ -136,7 +140,7 @@ def main(src_path: str, out_dir: str) -> None:
             os.remove(os.path.join(out_dir, old))
     os.replace(tmp_path, final_path)
 
-    meta = {"file": name, "bytes": os.path.getsize(final_path), "stats": stats}
+    meta = {"file": name, "bytes": os.path.getsize(final_path), "gzipBytes": gzip_bytes, "stats": stats}
     with open(os.path.join(out_dir, "dict-meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
     print(json.dumps(meta, indent=2))

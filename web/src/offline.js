@@ -34,7 +34,9 @@ export async function isDownloaded(dbPath) {
 export async function download({ db, dbBytes, shell, version }, onProgress, signal) {
   const res = await fetch(abs(db), { cache: 'no-store', signal });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-  const total = Number(res.headers.get('Content-Length')) || dbBytes;
+  // fetch() decompresses transparently and Content-Length may be the compressed
+  // size, so measure progress against the known uncompressed size.
+  const total = dbBytes;
   const reader = res.body.getReader();
   const chunks = [];
   let loaded = 0;

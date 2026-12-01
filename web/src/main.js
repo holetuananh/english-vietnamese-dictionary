@@ -248,7 +248,7 @@ function renderEntry(entry) {
   // Identical (IPA, region) pairs can occur twice in the source data; show each once.
   const seen = new Set();
   const uniq = (entry.i || []).filter(([ipa, region]) => {
-    const k = `${ipa} ${REGION[region] || region || ''}`;
+    const k = `${ipa}|${REGION[region] || region || ''}`;
     return !seen.has(k) && seen.add(k);
   });
   const prons = uniq.map(([ipa, region]) =>
@@ -473,7 +473,7 @@ async function initOffline() {
     btn.disabled = false;
     text.textContent = done
       ? `Offline ready. The dictionary (${mb(config.dbBytes)}) is stored on this device, so look-ups work without an internet connection.`
-      : `Download the full dictionary (${mb(config.dbBytes)}) once to look up words without an internet connection. Nothing is downloaded until you choose to.`;
+      : `Download the full dictionary once (about ${mb(config.dbGzipBytes)} download, ${mb(config.dbBytes)} on your device) to look up words without an internet connection. Nothing is downloaded until you choose to.`;
     box.dataset.ready = String(done);
   };
 
@@ -484,7 +484,7 @@ async function initOffline() {
     try {
       await offline.download(config, (loaded, total) => {
         progress.value = Math.round((loaded / total) * 100);
-        text.textContent = `Downloading… ${mb(loaded)} of ${mb(total)}`;
+        text.textContent = `Downloading… ${progress.value}%`;
       });
       navigator.serviceWorker.controller?.postMessage('db-changed');
     } catch (err) {

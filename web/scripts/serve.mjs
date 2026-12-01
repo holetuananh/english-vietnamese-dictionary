@@ -1,10 +1,21 @@
 // Minimal static server for web/dist that mimics GitHub Pages:
-// the site lives under /english-vietnamese-dictionary/ and supports HTTP Range requests.
+// - the site lives under /english-vietnamese-dictionary/
+// - HTTP Range requests return 206 on the raw bytes
+// - other requests (including HEAD) are gzip-encoded when the client accepts it,
+//   so Content-Length is the compressed size, exactly like GitHub Pages
+//   (images are left uncompressed)
 //   node scripts/serve.mjs [port]
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+
+const gzCache = new Map();
+const gzipped = (file) => {
+  if (!gzCache.has(file)) gzCache.set(file, zlib.gzipSync(fs.readFileSync(file), { level: 6 }));
+  return gzCache.get(file);
+};
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const BASE = '/english-vietnamese-dictionary/';
@@ -44,6 +55,11 @@ http.createServer((req, res) => {
     res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
     if (req.method === 'HEAD') return res.end();
     return fs.createReadStream(file, { start, end }).pipe(res);
+  }
+  if (/\bgzip\b/.test(req.headers['accept-encoding'] || '') && !/\.png$/.test(file)) {
+    const body = gzipped(file);
+    res.writeHead(status, { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding', 'Content-Length': body.length });
+    return res.end(req.method === 'HEAD' ? undefined : body);
   }
   res.writeHead(status, { ...headers, 'Content-Length': size });
   if (req.method === 'HEAD') return res.end();

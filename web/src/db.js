@@ -29,7 +29,13 @@ export function open(config) {
     workerPromise = createDbWorker(
       [{
         from: 'inline',
-        config: { serverMode: 'full', url: abs(config.db), requestChunkSize: PAGE_SIZE },
+        config: {
+          serverMode: 'full',
+          url: abs(config.db),
+          requestChunkSize: PAGE_SIZE,
+          // Known size: the server's HEAD response may report a gzip-compressed length.
+          databaseLengthBytes: config.dbBytes,
+        },
       }],
       abs(config.worker),
       abs(config.wasm),
