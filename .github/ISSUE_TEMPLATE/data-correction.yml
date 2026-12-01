@@ -1,0 +1,43 @@
+name: Dictionary data correction
+description: Report a wrong or missing definition, example sentence, IPA or part of speech
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: Headword
+      description: The English word or expression, e.g. "give up"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the entry (optional)
+      placeholder: https://skypediacode.github.io/english-vietnamese-dictionary/?q=give+up
+  - type: dropdown
+    id: field
+    attributes:
+      label: What is wrong?
+      multiple: true
+      options:
+        - Vietnamese definition
+        - Example sentence
+        - IPA pronunciation
+        - Part of speech
+        - Missing word or sense
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current data
+      description: Copy the text as it appears now.
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed correction
+      description: Your suggested text, and a source if you have one (dictionary, corpus…).
+    validations:
+      required: true

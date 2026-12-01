@@ -1,0 +1,29 @@
+name: Website bug
+description: Something does not work on the online dictionary
+title: "[Website] "
+labels: ["bug", "website"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://skypediacode.github.io/english-vietnamese-dictionary/?q=...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome 140 on Android, Safari on iOS 19
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors (optional)
+      render: text
