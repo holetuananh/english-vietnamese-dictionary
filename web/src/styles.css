@@ -92,6 +92,8 @@ h1, h2, h3 { line-height: 1.25; margin: 0; }
 }
 .icon-btn:hover { background: var(--accent-soft); color: var(--text); }
 .icon-btn svg { width: 20px; height: 20px; }
+/* Pull GitHub closer to the theme button; the 16px gap stays for the language group and its divider. */
+#theme + .icon-btn { margin-left: -16px; }
 /* Language switch: two plain labels, no box. The divider sits in the middle of the 16px gap. */
 .lang { position: relative; display: inline-flex; align-items: center; gap: 2px; }
 .lang::after {
@@ -256,6 +258,7 @@ main { flex: 1; padding-bottom: 48px; }
   .brand img { width: 28px; height: 28px; }
   .brand-vi { display: none; }
   .tools { gap: 8px; }
+  #theme + .icon-btn { margin-left: -8px; }
   .icon-btn svg { width: 18px; height: 18px; }
   .lang::after { display: none; }
   .lang-btn { height: 28px; padding: 0 8px; font-size: 12px; }
