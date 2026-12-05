@@ -31,6 +31,7 @@ cd web
 pnpm install --frozen-lockfile
 pnpm run build:db  # → .cache/data/dict-<hash>.sqlite3 (~2 s)
 pnpm run build     # → dist/
+pnpm run dev       # http://localhost:8080/ with rebuild on save and live reload (unminified, source maps)
 pnpm run serve     # http://localhost:8080/
 pnpm test          # headless Chrome; set CHROME_PATH if Chrome is not in the default location
 node scripts/test.mjs https://tudienenvi.vercel.app/   # test the live site

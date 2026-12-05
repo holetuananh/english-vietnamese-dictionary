@@ -9,6 +9,7 @@
   "scripts": {
     "build:db": "python scripts/build_web_db.py ../dictionary_en_vi.db .cache/data",
     "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
     "serve": "node scripts/serve.mjs",
     "test": "node scripts/test.mjs"
   },

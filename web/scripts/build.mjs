@@ -1,7 +1,8 @@
 // Build the static site into web/dist.
 //
-//   pnpm run build:db   (python) derive the web database from ../dictionary_en_vi.db
-//   pnpm run build      bundle JS/CSS, copy assets, render HTML, sitemap and service worker
+//   pnpm run build:db  (python) derive the web database from ../dictionary_en_vi.db
+//   pnpm run build     bundle JS/CSS, copy assets, render HTML, sitemap and service worker
+//   EVD_DEV=1          used by scripts/dev.mjs: unminified bundle with inline source maps
 //
 // All URLs are relative, so the site also works under a sub-path or on a local server.
 import { createHash } from 'node:crypto';
@@ -36,6 +37,24 @@ const write = (rel, content) => {
   fs.writeFileSync(file, content);
 };
 
+// Bundle and style first: if this fails, the previous dist/ is left in place (the dev server keeps serving it).
+const dev = process.env.EVD_DEV === '1';
+const js = await esbuild.build({
+  entryPoints: [path.join(root, 'src', 'main.js')],
+  bundle: true,
+  minify: !dev,
+  sourcemap: dev ? 'inline' : false,
+  format: 'esm',
+  target: ['es2020'],
+  write: false,
+  legalComments: 'none',
+});
+const appJs = js.outputFiles[0].contents;
+const css = (await esbuild.transform(fs.readFileSync(path.join(root, 'src', 'styles.css'), 'utf8'), {
+  loader: 'css',
+  minify: true,
+})).code.trim();
+
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, 'assets'), { recursive: true });
 
@@ -68,24 +87,9 @@ const workerPath = copyHashed(path.join(httpvfs, 'sqlite.worker.js'), 'sqlite.wo
 });
 const wasmPath = copyHashed(path.join(httpvfs, 'sql-wasm.wasm'), 'sql-wasm', '.wasm');
 
-// 3. Application bundle
-const js = await esbuild.build({
-  entryPoints: [path.join(root, 'src', 'main.js')],
-  bundle: true,
-  minify: true,
-  format: 'esm',
-  target: ['es2020'],
-  write: false,
-  legalComments: 'none',
-});
-const appJs = js.outputFiles[0].contents;
+// 3. Application bundle (computed above)
 const appPath = `assets/app-${hash(appJs)}.js`;
 write(appPath, appJs);
-
-const css = (await esbuild.transform(fs.readFileSync(path.join(root, 'src', 'styles.css'), 'utf8'), {
-  loader: 'css',
-  minify: true,
-})).code.trim();
 
 // 4. Static files
 for (const f of fs.readdirSync(path.join(root, 'public'))) {

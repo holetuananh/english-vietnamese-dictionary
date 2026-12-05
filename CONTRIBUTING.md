@@ -31,6 +31,7 @@ cd web
 pnpm install --frozen-lockfile
 pnpm run build:db  # derive the web database from ../dictionary_en_vi.db (Python 3)
 pnpm run build     # build web/dist
+pnpm run dev       # http://localhost:8080/, rebuilds and reloads the page when src/ changes
 pnpm run serve     # http://localhost:8080/
 pnpm test          # end-to-end checks in headless Chrome
 ```
