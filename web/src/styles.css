@@ -81,27 +81,29 @@ h1, h2, h3 { line-height: 1.25; margin: 0; }
 
 /* Header ---------------------------------------------------------------- */
 .site-header { border-bottom: 1px solid var(--border); }
-.bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; letter-spacing: -0.01em; }
-.brand img { display: block; }
-.brand-vi { color: var(--muted); font-weight: 400; margin-left: 6px; }
-.tools { display: flex; gap: 4px; }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--text); text-decoration: none; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
+.brand img { display: block; width: 36px; height: 36px; flex: none; }
+.brand-vi { color: var(--muted); font-size: 0.8em; font-weight: 400; margin-left: 6px; }
+.tools { display: flex; align-items: center; gap: 16px; flex: none; }
 .icon-btn {
-  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  display: inline-grid; place-items: center; width: 36px; height: 36px;
   border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer;
 }
 .icon-btn:hover { background: var(--accent-soft); color: var(--text); }
 .icon-btn svg { width: 20px; height: 20px; }
-.lang {
-  display: inline-flex; align-items: center; gap: 2px; height: 32px; margin: 0 6px 0 0; padding: 2px;
-  border: 1px solid var(--border); border-radius: 8px;
+/* Language switch: two plain labels, no box. The divider sits in the middle of the 16px gap. */
+.lang { position: relative; display: inline-flex; align-items: center; gap: 2px; }
+.lang::after {
+  content: ""; position: absolute; top: 50%; right: -8px; width: 1px; height: 20px;
+  transform: translateY(-50%); background: var(--border);
 }
 .lang-btn {
-  height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: none;
-  font: inherit; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.04em; color: var(--muted); cursor: pointer;
+  height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: none; white-space: nowrap;
+  font: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); cursor: pointer;
 }
 .lang-btn:hover { color: var(--text); }
-.lang-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.lang-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 /* One language at a time: the page language decides which copy is shown. */
 :root[data-lang="vi"] [data-lang="en"] { display: none; }
 :root[data-lang="en"] [data-lang="vi"] { display: none; }
@@ -249,8 +251,14 @@ main { flex: 1; padding-bottom: 48px; }
 .stats dd { margin: 0; font-size: 1.1rem; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 560px) {
+  .bar { height: 56px; }
+  .brand { gap: 8px; font-size: 16px; }
+  .brand img { width: 28px; height: 28px; }
   .brand-vi { display: none; }
-  .lang { margin-right: 2px; }
+  .tools { gap: 8px; }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .lang::after { display: none; }
+  .lang-btn { height: 28px; padding: 0 8px; font-size: 12px; }
   .hero { padding-top: 26px; }
   .search input { height: 50px; font-size: 1rem; }
   .go { height: 38px; width: 38px; }
