@@ -1,15 +1,14 @@
 # English–Vietnamese Dictionary & SQLite Database
+![Entries](https://img.shields.io/badge/entries-106%2C555-green)
+![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
+![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
+![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
 
 [Tiếng Việt](README.md) | **English**
 
 A free, open-source **English–Vietnamese dictionary**, available both as a **fast online dictionary** and as a **downloadable SQLite database** for developers. It contains 106,555 English words and expressions, 177,683 word senses with Vietnamese definitions, an English example sentence for every sense, and IPA pronunciation for every headword.
 
 ### 🔎 [Open the online dictionary → tudienenvi.vercel.app](https://tudienenvi.vercel.app/)
-
-![Entries](https://img.shields.io/badge/entries-106%2C555-green)
-![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
-![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
-![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
 
 [![Screenshot of the English–Vietnamese online dictionary showing the entry “record”](.github/assets/screenshot.png)](https://tudienenvi.vercel.app/?q=record)
 

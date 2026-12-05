@@ -1,15 +1,14 @@
 # Từ điển Anh–Việt & Cơ sở dữ liệu SQLite
+![Entries](https://img.shields.io/badge/entries-106%2C555-green)
+![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
+![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
+![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
 
 **Tiếng Việt** | [English](README.en.md)
 
 **Từ điển Anh–Việt** miễn phí, mã nguồn mở, gồm hai phần: **từ điển trực tuyến** tra cứu nhanh và **cơ sở dữ liệu SQLite** tải về cho lập trình viên. Dữ liệu có 106.555 từ và cụm từ tiếng Anh, 177.683 nghĩa tiếng Việt, câu ví dụ tiếng Anh cho mọi nghĩa và phiên âm IPA cho mọi mục từ.
 
 ### 🔎 [Mở từ điển online → tudienenvi.vercel.app](https://tudienenvi.vercel.app/)
-
-![Entries](https://img.shields.io/badge/entries-106%2C555-green)
-![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
-![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
-![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
 
 [![Ảnh chụp màn hình từ điển Anh–Việt online với mục từ “record”](.github/assets/screenshot.png)](https://tudienenvi.vercel.app/?q=record)
 
