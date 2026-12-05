@@ -1,7 +1,7 @@
 // Build the static site into web/dist.
 //
-//   npm run build:db   (python) derive the web database from ../dictionary_en_vi.db
-//   npm run build      bundle JS/CSS, copy assets, render HTML, sitemap and service worker
+//   pnpm run build:db   (python) derive the web database from ../dictionary_en_vi.db
+//   pnpm run build      bundle JS/CSS, copy assets, render HTML, sitemap and service worker
 //
 // All URLs are relative, so the site also works under a sub-path or on a local server.
 import { createHash } from 'node:crypto';
@@ -22,7 +22,7 @@ const DB_DOWNLOAD = `${REPO}/raw/main/dictionary_en_vi.db`;
 
 const metaPath = path.join(dataDir, 'dict-meta.json');
 if (!fs.existsSync(metaPath)) {
-  console.error('Missing web database. Run `npm run build:db` first.');
+  console.error('Missing web database. Run `pnpm run build:db` first.');
   process.exit(1);
 }
 const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));

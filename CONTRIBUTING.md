@@ -28,11 +28,11 @@ The website lives in [`web/`](web/README.md):
 
 ```bash
 cd web
-npm ci
-npm run build:db   # derive the web database from ../dictionary_en_vi.db (Python 3)
-npm run build      # build web/dist
-npm run serve      # http://localhost:8080/
-npm test           # end-to-end checks in headless Chrome
+pnpm install --frozen-lockfile
+pnpm run build:db  # derive the web database from ../dictionary_en_vi.db (Python 3)
+pnpm run build     # build web/dist
+pnpm run serve     # http://localhost:8080/
+pnpm test          # end-to-end checks in headless Chrome
 ```
 
 Keep it dependency-light: plain HTML, CSS and JavaScript, with no frameworks.

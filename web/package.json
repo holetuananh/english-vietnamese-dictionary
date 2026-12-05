@@ -5,6 +5,7 @@
   "description": "Static English–Vietnamese online dictionary (Vercel) powered by SQLite WebAssembly.",
   "license": "CC-BY-SA-4.0",
   "type": "module",
+  "packageManager": "pnpm@10.22.0",
   "scripts": {
     "build:db": "python scripts/build_web_db.py ../dictionary_en_vi.db .cache/data",
     "build": "node scripts/build.mjs",
@@ -17,5 +18,10 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "puppeteer-core": "^25.19.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

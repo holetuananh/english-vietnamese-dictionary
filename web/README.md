@@ -24,15 +24,15 @@ web/
 
 ## Build and run locally
 
-Requires Node.js 20+ and Python 3.9+.
+Requires Node.js 20+, pnpm 10 and Python 3.9+. The repo pins pnpm through the `packageManager` field, so Corepack (`corepack enable`) picks the right version automatically.
 
 ```bash
 cd web
-npm ci
-npm run build:db   # → .cache/data/dict-<hash>.sqlite3 (~2 s)
-npm run build      # → dist/
-npm run serve      # http://localhost:8080/
-npm test           # headless Chrome; set CHROME_PATH if Chrome is not in the default location
+pnpm install --frozen-lockfile
+pnpm run build:db  # → .cache/data/dict-<hash>.sqlite3 (~2 s)
+pnpm run build     # → dist/
+pnpm run serve     # http://localhost:8080/
+pnpm test          # headless Chrome; set CHROME_PATH if Chrome is not in the default location
 node scripts/test.mjs https://tudienenvi.vercel.app/   # test the live site
 ```
 
