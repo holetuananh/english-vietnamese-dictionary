@@ -39,7 +39,7 @@
 <script type="module" src="{{APP_JS}}"></script>
 </head>
 <body>
-<a class="skip" href="#q">Skip to search</a>
+<a class="skip" href="#q"><span data-lang="en">Skip to search</span><span data-lang="vi" lang="vi">Bỏ qua, chuyển đến ô tìm kiếm</span></a>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="./">
@@ -55,7 +55,7 @@
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
-      <a class="icon-btn" href="{{REPO}}" aria-label="Source code and database on GitHub" title="GitHub repository">
+      <a class="icon-btn" href="{{REPO}}" aria-label="Source code and database on GitHub" data-en-label="Source code and database on GitHub" data-vi-label="Mã nguồn và cơ sở dữ liệu trên GitHub" title="GitHub repository" data-en-title="GitHub repository" data-vi-title="Kho mã nguồn trên GitHub">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
       </a>
     </nav>
@@ -69,24 +69,24 @@
   </div>
 
   <form id="search" class="search" role="search" action="./" method="get" autocomplete="off">
-    <label class="visually-hidden" for="q">Look up an English word or phrase</label>
+    <label class="visually-hidden" for="q"><span data-lang="en">Look up an English word or phrase</span><span data-lang="vi" lang="vi">Tra cứu từ hoặc cụm từ tiếng Anh</span></label>
     <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" autocorrect="off"
       placeholder="Look up an English word or phrase…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" maxlength="120">
-    <button id="clear" class="clear" type="button" aria-label="Clear search" hidden>
+    <button id="clear" class="clear" type="button" aria-label="Clear search" data-en-label="Clear search" data-vi-label="Xóa nội dung tìm kiếm" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <button class="go" type="submit">Search</button>
-    <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+    <button class="go" type="submit"><span data-lang="en">Search</span><span data-lang="vi" lang="vi">Tìm kiếm</span></button>
+    <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" data-en-label="Suggestions" data-vi-label="Gợi ý tra cứu" hidden></ul>
   </form>
-  <p id="net" class="net" hidden>You are offline. Look-ups need the downloaded dictionary.</p>
+  <p id="net" class="net" hidden><span data-lang="en">You are offline. Look-ups need the downloaded dictionary.</span><span data-lang="vi" lang="vi">Bạn đang ngoại tuyến. Tra cứu cần có từ điển đã tải về.</span></p>
   <p id="status" class="status" role="status" aria-live="polite"></p>
 
   <div id="result" class="result" aria-live="polite"></div>
 
   <div id="intro" class="intro">
     <section class="try" aria-labelledby="try-h">
-      <h2 id="try-h" class="visually-hidden">Try these entries</h2>
+      <h2 id="try-h" class="visually-hidden"><span data-lang="en">Try these entries</span><span data-lang="vi" lang="vi">Thử các mục từ</span></h2>
       <p><span data-lang="en">Try:</span><span data-lang="vi" lang="vi">Thử:</span>
         <a href="?q=beautiful" data-q="beautiful">beautiful</a>
         <a href="?q=give+up" data-q="give up">give up</a>
@@ -119,50 +119,50 @@
     </div>
 
     <section aria-labelledby="dev-h">
-      <h2 id="dev-h">Open-source English–Vietnamese SQLite database</h2>
-      <p>The data behind this site is a free, open-source dictionary database in standard SQLite&nbsp;3 format ({{SOURCE_MB}}). Use it in mobile apps, flashcard and spaced-repetition tools, browser extensions, or natural language processing projects, with any language that can read SQLite.</p>
+      <h2 id="dev-h"><span data-lang="en">Open-source English–Vietnamese SQLite database</span><span data-lang="vi" lang="vi">Cơ sở dữ liệu SQLite Anh–Việt mã nguồn mở</span></h2>
+      <p><span data-lang="en">The data behind this site is a free, open-source dictionary database in standard SQLite&nbsp;3 format ({{SOURCE_MB}}). Use it in mobile apps, flashcard and spaced-repetition tools, browser extensions, or natural language processing projects, with any language that can read SQLite.</span><span data-lang="vi" lang="vi">Dữ liệu đằng sau trang này là một cơ sở dữ liệu từ điển mã nguồn mở, miễn phí, theo định dạng SQLite&nbsp;3 chuẩn ({{SOURCE_MB}}). Bạn có thể dùng nó trong ứng dụng di động, công cụ thẻ ghi nhớ và lặp lại ngắt quãng, tiện ích trình duyệt hoặc các dự án xử lý ngôn ngữ tự nhiên, với mọi ngôn ngữ đọc được SQLite.</span></p>
       <pre class="code" lang="en"><code>SELECT d.pos, d.definition, wd.example
 FROM words w
 JOIN word_definitions wd ON wd.word_id = w.id
 JOIN definitions d ON d.id = wd.definition_id
 WHERE w.word = 'beautiful';</code></pre>
       <p class="links">
-        <a class="btn" href="{{DB_DOWNLOAD}}">Download the SQLite database</a>
-        <a href="{{REPO}}#readme">Schema, SQL examples and documentation on GitHub</a>
+        <a class="btn" href="{{DB_DOWNLOAD}}"><span data-lang="en">Download the SQLite database</span><span data-lang="vi" lang="vi">Tải cơ sở dữ liệu SQLite</span></a>
+        <a href="{{REPO}}#readme"><span data-lang="en">Schema, SQL examples and documentation on GitHub</span><span data-lang="vi" lang="vi">Cấu trúc, ví dụ SQL và tài liệu trên GitHub</span></a>
       </p>
     </section>
 
     <section aria-labelledby="who-h">
-      <h2 id="who-h">Who it is for</h2>
+      <h2 id="who-h"><span data-lang="en">Who it is for</span><span data-lang="vi" lang="vi">Đối tượng sử dụng</span></h2>
       <dl class="who">
-        <div><dt>Learners</dt><dd>Check meanings, pronunciation and real usage while reading or writing English.</dd></div>
-        <div><dt>Teachers</dt><dd>Share a direct link to any entry with students.</dd></div>
-        <div><dt>Developers</dt><dd>Build dictionary, vocabulary and language-learning apps on an openly licensed dataset.</dd></div>
+        <div><dt><span data-lang="en">Learners</span><span data-lang="vi" lang="vi">Người học</span></dt><dd><span data-lang="en">Check meanings, pronunciation and real usage while reading or writing English.</span><span data-lang="vi" lang="vi">Tra nghĩa, phát âm và cách dùng thực tế khi đọc hoặc viết tiếng Anh.</span></dd></div>
+        <div><dt><span data-lang="en">Teachers</span><span data-lang="vi" lang="vi">Giáo viên</span></dt><dd><span data-lang="en">Share a direct link to any entry with students.</span><span data-lang="vi" lang="vi">Chia sẻ đường dẫn trực tiếp tới bất kỳ mục từ nào cho học sinh.</span></dd></div>
+        <div><dt><span data-lang="en">Developers</span><span data-lang="vi" lang="vi">Lập trình viên</span></dt><dd><span data-lang="en">Build dictionary, vocabulary and language-learning apps on an openly licensed dataset.</span><span data-lang="vi" lang="vi">Xây dựng ứng dụng từ điển, học từ vựng và học ngôn ngữ trên bộ dữ liệu được cấp phép mở.</span></dd></div>
       </dl>
     </section>
   </div>
 
   <section id="offline" class="offline" aria-labelledby="offline-h" hidden>
-    <h2 id="offline-h">Offline dictionary</h2>
+    <h2 id="offline-h"><span data-lang="en">Offline dictionary</span><span data-lang="vi" lang="vi">Từ điển ngoại tuyến</span></h2>
     <p id="offline-text"></p>
     <progress id="offline-progress" max="100" value="0" hidden></progress>
     <div class="offline-actions">
-      <button id="offline-btn" class="btn" type="button">Download for offline use</button>
-      <button id="offline-remove" class="btn btn-quiet" type="button" hidden>Remove offline data</button>
+      <button id="offline-btn" class="btn" type="button"><span data-lang="en">Download for offline use</span><span data-lang="vi" lang="vi">Tải về để dùng ngoại tuyến</span></button>
+      <button id="offline-remove" class="btn btn-quiet" type="button" hidden><span data-lang="en">Remove offline data</span><span data-lang="vi" lang="vi">Xóa dữ liệu ngoại tuyến</span></button>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <dl class="stats" aria-label="Dictionary statistics">
-      <div><dt>Entries</dt><dd>{{WORDS}}</dd></div>
-      <div><dt>Senses</dt><dd>{{SENSES}}</dd></div>
-      <div><dt>Example sentences</dt><dd>{{EXAMPLES}}</dd></div>
-      <div><dt>IPA pronunciations</dt><dd>{{PRONS}}</dd></div>
+    <dl class="stats" aria-label="Dictionary statistics" data-en-label="Dictionary statistics" data-vi-label="Thống kê từ điển">
+      <div><dt><span data-lang="en">Entries</span><span data-lang="vi" lang="vi">Số mục từ</span></dt><dd>{{WORDS}}</dd></div>
+      <div><dt><span data-lang="en">Senses</span><span data-lang="vi" lang="vi">Số nghĩa</span></dt><dd>{{SENSES}}</dd></div>
+      <div><dt><span data-lang="en">Example sentences</span><span data-lang="vi" lang="vi">Câu ví dụ</span></dt><dd>{{EXAMPLES}}</dd></div>
+      <div><dt><span data-lang="en">IPA pronunciations</span><span data-lang="vi" lang="vi">Phiên âm IPA</span></dt><dd>{{PRONS}}</dd></div>
     </dl>
-    <p>Data licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Based on the <a href="https://github.com/minhqnd/dictionary">MinhQND Dictionary</a> (Wiktionary, Hồ Ngọc Đức’s Vietnamese Dictionary Project and other open sources); see <a href="{{REPO}}/blob/main/ATTRIBUTION.md">full attribution</a>.</p>
-    <p><a href="{{REPO}}">GitHub repository</a> · <a href="{{DB_DOWNLOAD}}">Download database</a> · <a href="{{REPO}}/issues">Report an issue</a> · Data updated {{DATA_DATE}}</p>
+    <p><span data-lang="en">Data licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Based on the <a href="https://github.com/minhqnd/dictionary">MinhQND Dictionary</a> (Wiktionary, Hồ Ngọc Đức’s Vietnamese Dictionary Project and other open sources); see <a href="{{REPO}}/blob/main/ATTRIBUTION.md">full attribution</a>.</span><span data-lang="vi" lang="vi">Dữ liệu được cấp phép theo <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Dựa trên <a href="https://github.com/minhqnd/dictionary">Từ điển MinhQND</a> (Wiktionary, Dự án Từ điển Tiếng Việt của Hồ Ngọc Đức và các nguồn mở khác); xem <a href="{{REPO}}/blob/main/ATTRIBUTION.md">đầy đủ phần ghi nguồn</a>.</span></p>
+    <p><span data-lang="en"><a href="{{REPO}}">GitHub repository</a> · <a href="{{DB_DOWNLOAD}}">Download database</a> · <a href="{{REPO}}/issues">Report an issue</a> · Data updated {{DATA_DATE}}</span><span data-lang="vi" lang="vi"><a href="{{REPO}}">Kho mã nguồn trên GitHub</a> · <a href="{{DB_DOWNLOAD}}">Tải cơ sở dữ liệu</a> · <a href="{{REPO}}/issues">Báo lỗi</a> · Dữ liệu cập nhật {{DATA_DATE}}</span></p>
   </div>
 </footer>
 </body>

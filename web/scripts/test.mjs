@@ -152,7 +152,7 @@ const multiIpa = await (async () => {
 check('Multiple IPA pronunciations with regions ("computer")', multiIpa.length === 2 && multiIpa.some((t) => t.startsWith('US')) && multiIpa.some((t) => t.startsWith('UK')), multiIpa.join(' | '));
 
 await lookup('happier');
-check('Missing word shows "No entry"', (await text('#result .notfound h2')).startsWith('No entry'));
+check('Missing word shows "Không có mục từ"', (await text('#result .notfound h2')).startsWith('Không có mục từ'));
 const alts = await page.$$eval('#result .alts a', (els) => els.map((e) => e.textContent));
 check('Suggests existing base form for "happier"', alts.includes('happy'), alts.join(', '));
 
@@ -160,7 +160,7 @@ await lookup('pop-up');
 check('Duplicate IPA rows shown once ("pop-up")', (await page.$$('#result .pron')).length === 1);
 
 await lookup('qzxv');
-check('Nonsense input handled', (await text('#result .notfound h2')).startsWith('No entry'));
+check('Nonsense input handled', (await text('#result .notfound h2')).startsWith('Không có mục từ'));
 
 // 4. History navigation
 await page.goBack();

@@ -65,6 +65,72 @@ const posLabel = (code) => POS[code] || (code ? [code, ''] : ['other', 'khác'])
 const REGION = { uk: 'UK', UK: 'UK', BrE: 'UK', 'Received-Pronunciation': 'UK', US: 'US', NAmE: 'US', 'General-American': 'US' };
 
 // ---------------------------------------------------------------------------
+// Interface strings written by the script. The language is the one chosen on
+// the page (data-lang on <html>), so the same keys serve both languages.
+const STR = {
+  vi: {
+    placeholder: 'Tra cứu từ hoặc cụm từ tiếng Anh…',
+    searching: 'Đang tra cứu…',
+    loading: 'Đang tải từ điển…',
+    related: (w) => `Cụm từ bắt đầu bằng “${w}”`,
+    notFound: (q) => `Không có mục từ “${q}”`,
+    notFoundDesc: 'Không tìm thấy từ này trong từ điển.',
+    didYouMean: 'Có phải bạn muốn tìm:',
+    checkSpelling: 'Hãy kiểm tra lại chính tả hoặc thử một từ ngắn hơn.',
+    offlineTitle: 'Bạn đang ngoại tuyến',
+    loadFailTitle: 'Không thể tải từ điển',
+    offlineHint: 'Hãy kết nối internet, hoặc tải từ điển để dùng ngoại tuyến khi đang có mạng.',
+    loadFailHint: 'Vui lòng kiểm tra kết nối và thử lại.',
+    tryAgain: 'Thử lại',
+    listen: 'Nghe',
+    listenWord: (w) => `Nghe “${w}”`,
+    listenAccent: (w, accent) => `Nghe “${w}” giọng ${accent}`,
+    british: 'Anh (UK)',
+    american: 'Mỹ (US)',
+    switchTheme: (next) => (next === 'dark' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'),
+    titleMeaning: 'nghĩa tiếng Việt',
+    offlineReady: (size) => `Đã sẵn sàng dùng ngoại tuyến. Từ điển (${size}) đã được lưu trên thiết bị này, nên tra cứu vẫn hoạt động khi không có internet.`,
+    offlinePrompt: (download, size) => `Tải toàn bộ từ điển một lần (khoảng ${download} tải về, ${size} trên thiết bị) để tra cứu khi không có internet. Chưa tải gì cho đến khi bạn chọn.`,
+    downloading: (pct) => `Đang tải… ${pct}%`,
+    downloadFailed: (msg) => `Tải thất bại (${msg}). Vui lòng thử lại.`,
+  },
+  en: {
+    placeholder: 'Look up an English word or phrase…',
+    searching: 'Searching…',
+    loading: 'Loading dictionary…',
+    related: (w) => `Expressions starting with “${w}”`,
+    notFound: (q) => `No entry for “${q}”`,
+    notFoundDesc: 'This word is not in the dictionary.',
+    didYouMean: 'Did you mean:',
+    checkSpelling: 'Check the spelling, or try a shorter word.',
+    offlineTitle: 'You are offline',
+    loadFailTitle: 'The dictionary could not be loaded',
+    offlineHint: 'Reconnect to the internet, or download the dictionary for offline use while you are online.',
+    loadFailHint: 'Please check your connection and try again.',
+    tryAgain: 'Try again',
+    listen: 'Listen',
+    listenWord: (w) => `Listen to “${w}”`,
+    listenAccent: (w, accent) => `Listen to “${w}” in ${accent} English`,
+    british: 'British',
+    american: 'American',
+    switchTheme: (next) => `Switch to ${next} theme`,
+    titleMeaning: 'Vietnamese meaning',
+    offlineReady: (size) => `Offline ready. The dictionary (${size}) is stored on this device, so look-ups work without an internet connection.`,
+    offlinePrompt: (download, size) => `Download the full dictionary once (about ${download} download, ${size} on your device) to look up words without an internet connection. Nothing is downloaded until you choose to.`,
+    downloading: (pct) => `Downloading… ${pct}%`,
+    downloadFailed: (msg) => `Download failed (${msg}). Please try again.`,
+  },
+};
+const lang = () => (document.documentElement.dataset.lang === 'en' ? 'en' : 'vi');
+const tr = (key, ...args) => {
+  const v = STR[lang()][key];
+  return typeof v === 'function' ? v(...args) : v;
+};
+let currentQuery = null; // query shown in the result pane; re-run when the language changes
+let refreshOffline = null; // redraws the offline box text
+let offlineBusy = false; // a download is running
+
+// ---------------------------------------------------------------------------
 // Status line and database loading
 
 function setStatus(text, kind = '') {
@@ -220,9 +286,9 @@ function speakButtons(word) {
         h('button', {
           type: 'button',
           class: 'speak-btn',
-          'aria-label': a.id === 'EN' ? `Listen to “${word}”` : `Listen to “${word}” in ${a.id === 'UK' ? 'British' : 'American'} English`,
+          'aria-label': a.id === 'EN' ? tr('listenWord', word) : tr('listenAccent', word, tr(a.id === 'UK' ? 'british' : 'american')),
           onclick: () => speech.speak(word, a.voice),
-        }, icon(SPEAKER), a.label),
+        }, icon(SPEAKER), a.id === 'EN' ? tr('listen') : a.label),
       ),
     );
   };
@@ -334,6 +400,7 @@ function showIntro(show) {
 
 async function search(text, { push = true } = {}) {
   const query = text.trim().replace(/\s+/g, ' ');
+  currentQuery = query;
   const seq = ++searchSeq;
   clearTimeout(debounceTimer);
   suggestSeq++;
@@ -346,10 +413,10 @@ async function search(text, { push = true } = {}) {
     const url = `?${new URLSearchParams({ q: query })}`;
     if (new URLSearchParams(location.search).get('q') !== query) history.pushState({ q: query }, '', url);
   }
-  document.title = `${query} – Vietnamese meaning | ${baseTitle.split(' | ')[0]}`;
+  document.title = `${query} – ${tr('titleMeaning')} | ${baseTitle.split(' | ')[0]}`;
   showIntro(false);
   result.setAttribute('aria-busy', 'true');
-  setStatus(dbOpened ? 'Searching…' : 'Loading dictionary…', 'busy');
+  setStatus(tr(dbOpened ? 'searching' : 'loading'), 'busy');
 
   try {
     await ensureDb();
@@ -364,7 +431,7 @@ async function search(text, { push = true } = {}) {
       if (more.length) {
         result.append(
           h('section', { class: 'related' },
-            h('h3', null, `Expressions starting with “${entries[0].word}”`),
+            h('h3', null, tr('related', entries[0].word)),
             h('ul', null, more.map((w) => h('li', null, wordLink(w))))),
         );
       }
@@ -373,11 +440,11 @@ async function search(text, { push = true } = {}) {
       if (seq !== searchSeq) return;
       result.replaceChildren(
         h('div', { class: 'notfound' },
-          h('h2', null, `No entry for “${query}”`),
-          h('p', { lang: 'vi' }, 'Không tìm thấy từ này trong từ điển.'),
+          h('h2', null, tr('notFound', query)),
+          h('p', null, tr('notFoundDesc')),
           alts.length
-            ? [h('p', null, 'Did you mean:'), h('ul', { class: 'alts' }, alts.map((w) => h('li', null, wordLink(w))))]
-            : h('p', null, 'Check the spelling, or try a shorter word.'),
+            ? [h('p', null, tr('didYouMean')), h('ul', { class: 'alts' }, alts.map((w) => h('li', null, wordLink(w))))]
+            : h('p', null, tr('checkSpelling')),
         ),
       );
       setStatus('');
@@ -388,11 +455,9 @@ async function search(text, { push = true } = {}) {
     const offlineNow = !navigator.onLine;
     result.replaceChildren(
       h('div', { class: 'notfound' },
-        h('h2', null, offlineNow ? 'You are offline' : 'The dictionary could not be loaded'),
-        h('p', null, offlineNow
-          ? 'Reconnect to the internet, or download the dictionary for offline use while you are online.'
-          : 'Please check your connection and try again.'),
-        h('button', { type: 'button', class: 'btn', onclick: () => search(query, { push: false }) }, 'Try again'),
+        h('h2', null, offlineNow ? tr('offlineTitle') : tr('loadFailTitle')),
+        h('p', null, offlineNow ? tr('offlineHint') : tr('loadFailHint')),
+        h('button', { type: 'button', class: 'btn', onclick: () => search(query, { push: false }) }, tr('tryAgain')),
       ),
     );
     setStatus('');
@@ -403,6 +468,7 @@ async function search(text, { push = true } = {}) {
 
 function showHome() {
   searchSeq++;
+  currentQuery = null;
   input.value = '';
   clearBtn.hidden = true;
   result.replaceChildren();
@@ -438,8 +504,8 @@ function currentTheme() {
 }
 function syncThemeButton() {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  themeBtn.setAttribute('aria-label', `Switch to ${next} theme`);
-  themeBtn.title = `Switch to ${next} theme`;
+  themeBtn.setAttribute('aria-label', tr('switchTheme', next));
+  themeBtn.title = tr('switchTheme', next);
 }
 themeBtn.addEventListener('click', () => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -454,17 +520,24 @@ syncThemeButton();
 // Language of the home page (Vietnamese by default). CSS shows only the copy
 // marked data-lang="vi" or data-lang="en"; the initial value is set in <head>.
 
-const PLACEHOLDER = {
-  vi: 'Tra cứu từ hoặc cụm từ tiếng Anh…',
-  en: 'Look up an English word or phrase…',
-};
-function setLang(lang) {
-  document.documentElement.dataset.lang = lang;
-  input.placeholder = PLACEHOLDER[lang];
-  for (const b of document.querySelectorAll('[data-set-lang]')) {
-    b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+function setLang(next) {
+  document.documentElement.dataset.lang = next;
+  input.placeholder = tr('placeholder');
+  for (const el of document.querySelectorAll('[data-vi-label]')) {
+    el.setAttribute('aria-label', next === 'en' ? el.dataset.enLabel : el.dataset.viLabel);
   }
-  try { localStorage.setItem('lang', lang); } catch { /* storage unavailable */ }
+  for (const el of document.querySelectorAll('[data-vi-title]')) {
+    el.title = next === 'en' ? el.dataset.enTitle : el.dataset.viTitle;
+  }
+  for (const b of document.querySelectorAll('[data-set-lang]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.setLang === next));
+  }
+  try { localStorage.setItem('lang', next); } catch { /* storage unavailable */ }
+  syncThemeButton();
+  if (refreshOffline && !offlineBusy) refreshOffline();
+  // Re-render the open result so its messages follow the new language too.
+  const typed = input.value.trim();
+  if (currentQuery && (!typed || typed === currentQuery)) search(currentQuery, { push: false });
 }
 for (const b of document.querySelectorAll('[data-set-lang]')) {
   b.addEventListener('click', () => setLang(b.dataset.setLang));
@@ -493,28 +566,32 @@ async function initOffline() {
     progress.hidden = true;
     btn.disabled = false;
     text.textContent = done
-      ? `Offline ready. The dictionary (${mb(config.dbBytes)}) is stored on this device, so look-ups work without an internet connection.`
-      : `Download the full dictionary once (about ${mb(config.dbGzipBytes)} download, ${mb(config.dbBytes)} on your device) to look up words without an internet connection. Nothing is downloaded until you choose to.`;
+      ? tr('offlineReady', mb(config.dbBytes))
+      : tr('offlinePrompt', mb(config.dbGzipBytes), mb(config.dbBytes));
     box.dataset.ready = String(done);
   };
+  refreshOffline = refresh;
 
   btn.addEventListener('click', async () => {
     btn.disabled = true;
     progress.hidden = false;
     progress.value = 0;
+    offlineBusy = true;
     try {
       await offline.download(config, (loaded, total) => {
         progress.value = Math.round((loaded / total) * 100);
-        text.textContent = `Downloading… ${progress.value}%`;
+        text.textContent = tr('downloading', progress.value);
       });
       navigator.serviceWorker.controller?.postMessage('db-changed');
     } catch (err) {
       console.error(err);
       await offline.remove().catch(() => {});
+      offlineBusy = false;
       await refresh();
-      text.textContent = `Download failed (${err.message}). Please try again.`;
+      text.textContent = tr('downloadFailed', err.message);
       return;
     }
+    offlineBusy = false;
     await refresh();
   });
 
