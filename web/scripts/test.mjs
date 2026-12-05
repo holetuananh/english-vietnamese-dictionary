@@ -189,6 +189,16 @@ const persisted = await page.evaluate(() => getComputedStyle(document.body).back
 check('Theme toggle changes colours and persists', before !== after && after === persisted, `${before} → ${after}`);
 await page.click('#theme');
 
+// 6b. Home page language: Vietnamese by default, one language at a time, persisted
+const shown = (sel) => page.$eval(sel, (el) => el.getClientRects().length > 0); // false if any ancestor is display:none
+check('Home page defaults to Vietnamese intro', (await shown('#vi-h')) && !(await shown('#about-h')));
+await page.click('[data-set-lang="en"]');
+check('English switch hides Vietnamese copy', !(await shown('#vi-h')) && (await shown('#about-h')) && !(await shown('.brand-vi')));
+await page.reload({ waitUntil: 'networkidle0' });
+check('Language choice persists after reload', (await shown('#about-h')) && !(await shown('#vi-h')));
+await page.click('[data-set-lang="vi"]');
+check('Vietnamese switch restores Vietnamese copy', (await shown('#vi-h')) && !(await shown('#about-h')) && (await shown('.brand-vi')));
+
 // 7. Static SEO essentials
 const seo = await page.evaluate(() => ({
   canonical: document.querySelector('link[rel=canonical]')?.href,

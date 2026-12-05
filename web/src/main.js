@@ -451,6 +451,27 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeB
 syncThemeButton();
 
 // ---------------------------------------------------------------------------
+// Language of the home page (Vietnamese by default). CSS shows only the copy
+// marked data-lang="vi" or data-lang="en"; the initial value is set in <head>.
+
+const PLACEHOLDER = {
+  vi: 'Tra cứu từ hoặc cụm từ tiếng Anh…',
+  en: 'Look up an English word or phrase…',
+};
+function setLang(lang) {
+  document.documentElement.dataset.lang = lang;
+  input.placeholder = PLACEHOLDER[lang];
+  for (const b of document.querySelectorAll('[data-set-lang]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+  }
+  try { localStorage.setItem('lang', lang); } catch { /* storage unavailable */ }
+}
+for (const b of document.querySelectorAll('[data-set-lang]')) {
+  b.addEventListener('click', () => setLang(b.dataset.setLang));
+}
+setLang(document.documentElement.dataset.lang === 'en' ? 'en' : 'vi');
+
+// ---------------------------------------------------------------------------
 // Offline download
 
 const mb = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;

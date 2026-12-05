@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="{{SITE}}og-image.png">
 <meta name="twitter:image:alt" content="English–Vietnamese Dictionary — Từ điển Anh–Việt with IPA and examples">
 
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;var l=localStorage.getItem('lang');if(l==='en'||l==='vi')document.documentElement.dataset.lang=l}catch(e){}</script>
 <style>{{CSS}}</style>
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="app-config">{{CONFIG}}</script>
@@ -44,9 +44,13 @@
   <div class="wrap bar">
     <a class="brand" href="./">
       <img src="favicon.svg" width="28" height="28" alt="">
-      <span>EV Dictionary <span class="brand-vi" lang="vi">Từ điển Anh–Việt</span></span>
+      <span>EV Dictionary <span class="brand-vi" data-lang="vi" lang="vi">Từ điển Anh–Việt</span></span>
     </a>
     <nav class="tools" aria-label="Site">
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="true" title="Tiếng Việt" lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" title="English" lang="en">EN</button>
+      </div>
       <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -61,7 +65,7 @@
 <main id="main" class="wrap">
   <div class="hero">
     <h1>English–Vietnamese Dictionary</h1>
-    <p class="tagline"><span lang="vi">Từ điển Anh–Việt</span> · Vietnamese definitions, IPA pronunciation and example sentences</p>
+    <p class="tagline"><span data-lang="vi" lang="vi">Từ điển Anh–Việt · Định nghĩa tiếng Việt, phiên âm IPA và câu ví dụ</span><span data-lang="en">Vietnamese definitions, IPA pronunciation and example sentences</span></p>
   </div>
 
   <form id="search" class="search" role="search" action="./" method="get" autocomplete="off">
@@ -83,7 +87,7 @@
   <div id="intro" class="intro">
     <section class="try" aria-labelledby="try-h">
       <h2 id="try-h" class="visually-hidden">Try these entries</h2>
-      <p>Try:
+      <p><span data-lang="en">Try:</span><span data-lang="vi" lang="vi">Thử:</span>
         <a href="?q=beautiful" data-q="beautiful">beautiful</a>
         <a href="?q=give+up" data-q="give up">give up</a>
         <a href="?q=piece+of+cake" data-q="piece of cake">piece of cake</a>
@@ -94,7 +98,7 @@
     </section>
 
     <div class="cols">
-      <section aria-labelledby="about-h">
+      <section data-lang="en" aria-labelledby="about-h">
         <h2 id="about-h">A free online English–Vietnamese dictionary</h2>
         <p>Look up {{WORDS}} English words, phrasal verbs and idioms and get their Vietnamese meanings. Every entry includes an IPA pronunciation, and every sense has an English example sentence. The dictionary runs entirely in your browser: there is no sign-up, no advertising and no tracking.</p>
         <ul class="features">
@@ -107,7 +111,7 @@
         </ul>
       </section>
 
-      <section lang="vi" aria-labelledby="vi-h">
+      <section lang="vi" data-lang="vi" aria-labelledby="vi-h">
         <h2 id="vi-h">Từ điển Anh–Việt online miễn phí</h2>
         <p>Tra cứu nghĩa tiếng Việt của {{WORDS}} từ, cụm động từ và thành ngữ tiếng Anh. Mỗi mục từ có phiên âm IPA, từ loại và câu ví dụ tiếng Anh cho từng nghĩa. Từ điển chạy hoàn toàn trên trình duyệt, không cần đăng ký, không quảng cáo và có thể tải về để dùng ngoại tuyến (offline).</p>
         <p>Toàn bộ dữ liệu là <strong>cơ sở dữ liệu từ điển Anh–Việt</strong> mã nguồn mở định dạng SQLite, miễn phí cho người học, giáo viên và lập trình viên.</p>
