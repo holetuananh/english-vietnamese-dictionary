@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Online dictionary
-    url: https://skypediacode.github.io/english-vietnamese-dictionary/
+    url: https://tudienenvi.vercel.app/
     about: Look up a word before reporting a data problem.

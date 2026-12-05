@@ -3,8 +3,7 @@
 //   npm run build:db   (python) derive the web database from ../dictionary_en_vi.db
 //   npm run build      bundle JS/CSS, copy assets, render HTML, sitemap and service worker
 //
-// All URLs are relative so the site works under the GitHub Pages project path
-// (/english-vietnamese-dictionary/) as well as on a local server.
+// All URLs are relative, so the site also works under a sub-path or on a local server.
 import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,7 +16,7 @@ const repoRoot = path.resolve(root, '..');
 const dist = path.join(root, 'dist');
 const dataDir = path.join(root, '.cache', 'data');
 
-const SITE = 'https://skypediacode.github.io/english-vietnamese-dictionary/';
+const SITE = 'https://tudienenvi.vercel.app/';
 const REPO = 'https://github.com/skypediacode/english-vietnamese-dictionary';
 const DB_DOWNLOAD = `${REPO}/raw/main/dictionary_en_vi.db`;
 
@@ -54,7 +53,7 @@ function copyHashed(src, base, ext, transform = (b) => b) {
   return name;
 }
 // Two small, asserted patches to the pinned sql.js-httpvfs 0.8.12 worker:
-// 1. GitHub Pages gzips the database for plain requests, so the HEAD request the
+// 1. Static hosts (Vercel, GitHub Pages) gzip the database for plain requests, so the HEAD request the
 //    worker uses to learn the file size reports the *compressed* length. Let the
 //    "full" server mode accept a known `databaseLengthBytes`, as "chunked" mode
 //    already does. Range requests are unaffected: browsers send them with

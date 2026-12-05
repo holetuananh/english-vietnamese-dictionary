@@ -14,7 +14,7 @@ body:
     id: url
     attributes:
       label: URL
-      placeholder: https://skypediacode.github.io/english-vietnamese-dictionary/?q=...
+      placeholder: https://tudienenvi.vercel.app/?q=...
   - type: input
     id: browser
     attributes:

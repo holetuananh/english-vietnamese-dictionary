@@ -1,11 +1,11 @@
 # Website: English–Vietnamese online dictionary
 
-Source of **https://skypediacode.github.io/english-vietnamese-dictionary/**, a static, client-side dictionary on GitHub Pages. There is no backend, API key or account, and no framework: just HTML, CSS and vanilla JavaScript modules.
+Source of **https://tudienenvi.vercel.app/**, a static, client-side dictionary hosted on Vercel. There is no backend, API key or account, and no framework: just HTML, CSS and vanilla JavaScript modules.
 
 ```text
 web/
 ├── index.html            page template (static, indexable content + JSON-LD)
-├── 404.html              GitHub Pages not-found page
+├── 404.html              not-found page (served for unknown URLs)
 ├── src/
 │   ├── main.js           UI: search, autocomplete, entry rendering, history, theme, offline UI
 │   ├── db.js             SQL queries (runs through the SQLite worker)
@@ -17,7 +17,7 @@ web/
 └── scripts/
     ├── build_web_db.py   derive the web database from ../dictionary_en_vi.db
     ├── build.mjs         bundle (esbuild), hash assets, render HTML/sitemap/SW
-    ├── serve.mjs         local server that mimics GitHub Pages (base path, Range, gzip)
+    ├── serve.mjs         local server that mimics a static host (Range, gzip)
     ├── test.mjs          end-to-end checks in headless Chrome
     └── make_images.py    regenerate icons and og-image.png (Pillow)
 ```
@@ -31,12 +31,12 @@ cd web
 npm ci
 npm run build:db   # → .cache/data/dict-<hash>.sqlite3 (~2 s)
 npm run build      # → dist/
-npm run serve      # http://localhost:8080/english-vietnamese-dictionary/
+npm run serve      # http://localhost:8080/
 npm test           # headless Chrome; set CHROME_PATH if Chrome is not in the default location
-node scripts/test.mjs https://skypediacode.github.io/english-vietnamese-dictionary/   # test the live site
+node scripts/test.mjs https://tudienenvi.vercel.app/   # test the live site
 ```
 
-Deployment is automatic. [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) runs `build:db` and `build` on every push to `main` that touches `web/` or `dictionary_en_vi.db`, then publishes `web/dist` with `actions/deploy-pages`. Nothing generated is committed.
+Hosting is on Vercel. The root [`vercel.json`](../vercel.json) runs `build:db` and `build` and publishes `web/dist`, so nothing generated is committed. The Vercel project is `tudienenvi`, served at https://tudienenvi.vercel.app/.
 
 ## Architecture
 
@@ -81,7 +81,7 @@ All queries are parameterised.
 
 For a dictionary, most visits are a handful of lookups, so the Range approach wins clearly. The optional offline download covers heavy and offline users. Note that sql.js-httpvfs has not been updated since 2022. It works in all modern browsers, but if it ever needs replacing, the query layer (`src/db.js`) is the only module that talks to it.
 
-**GitHub Pages behaviour (verified on the live site):**
+**Static host behaviour (verified on the live Vercel site):**
 
 - `Accept-Ranges: bytes`; Range requests return `206 Partial Content` with a correct `Content-Range` on the **raw** bytes. Browsers send Range requests with `Accept-Encoding: identity`.
 - Requests without a Range header, including HEAD, are **gzip-encoded**. `Content-Length` is then the compressed size (9.1 MB instead of 29 MB). sql.js-httpvfs learns the file size from a HEAD request, so the deployed site first failed with "database could not be loaded". The fix: the known size is passed in the config (`databaseLengthBytes`), with a small, asserted build-time patch so "full" server mode accepts it (see `scripts/build.mjs`). `serve.mjs` reproduces this gzip behaviour so local tests catch regressions.
@@ -131,7 +131,7 @@ Headless Chrome on a home connection in Vietnam (CDN edge: Hong Kong):
 Static, crawlable entry pages (`/word/beautiful/`) are the main remaining SEO opportunity. They were deferred deliberately:
 
 - **No popularity data.** The database has no frequency information to choose "high-value" words. Picking words arbitrarily, or adding a frequency list with different licensing, would be guesswork.
-- **Scale.** All 106,555 entries at ~3–5 KiB each is ~400 MiB and over 100,000 files. That is within GitHub Pages' 1 GB limit but slow to build and deploy, and it is a lot of near-duplicate content for a new site.
+- **Scale.** All 106,555 entries at ~3–5 KiB each is ~400 MiB and over 100,000 files. That is a very large static deployment, slow to build and deploy, and it is a lot of near-duplicate content for a new site.
 
 Recommended path:
 

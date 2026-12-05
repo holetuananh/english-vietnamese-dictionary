@@ -21,8 +21,11 @@ update_readmes.py
 note.md
 prompt.md
 
-# Website build output (deployed by GitHub Actions, not committed)
+# Website build output (built by Vercel, not committed)
 web/node_modules/
 web/dist/
 web/.cache/
 __pycache__/
+
+.vercel
+.env*

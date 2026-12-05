@@ -25,7 +25,7 @@ const startServer = () => new Promise((resolve) => {
 const stopServer = () => new Promise((resolve) => { server.once('exit', resolve); server.kill(); });
 
 if (!remote) await startServer();
-const SITE = remote || `http://localhost:${PORT}/english-vietnamese-dictionary/`;
+const SITE = remote || `http://localhost:${PORT}/`;
 
 let failures = 0;
 const results = [];
@@ -197,7 +197,7 @@ const seo = await page.evaluate(() => ({
   h1: document.querySelectorAll('h1').length,
   jsonld: (() => { try { return JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].map((n) => n['@type']); } catch { return null; } })(),
 }));
-check('Canonical URL', seo.canonical === 'https://skypediacode.github.io/english-vietnamese-dictionary/');
+check('Canonical URL', seo.canonical === 'https://tudienenvi.vercel.app/');
 check('Meta description', (seo.desc || '').length > 100);
 check('Single h1', seo.h1 === 1);
 check('JSON-LD parses', Array.isArray(seo.jsonld), (seo.jsonld || []).join(', '));

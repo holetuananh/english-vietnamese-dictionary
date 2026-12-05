@@ -4,26 +4,25 @@
 
 **Từ điển Anh–Việt** miễn phí, mã nguồn mở, gồm hai phần: **từ điển trực tuyến** tra cứu nhanh và **cơ sở dữ liệu SQLite** tải về cho lập trình viên. Dữ liệu có 106.555 từ và cụm từ tiếng Anh, 177.683 nghĩa tiếng Việt, câu ví dụ tiếng Anh cho mọi nghĩa và phiên âm IPA cho mọi mục từ.
 
-### 🔎 [Mở từ điển online → skypediacode.github.io/english-vietnamese-dictionary](https://skypediacode.github.io/english-vietnamese-dictionary/)
+### 🔎 [Mở từ điển online → tudienenvi.vercel.app](https://tudienenvi.vercel.app/)
 
-[![Deploy website](https://github.com/skypediacode/english-vietnamese-dictionary/actions/workflows/pages.yml/badge.svg)](https://github.com/skypediacode/english-vietnamese-dictionary/actions/workflows/pages.yml)
 ![Entries](https://img.shields.io/badge/entries-106%2C555-green)
 ![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
 ![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
 ![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
 
-[![Ảnh chụp màn hình từ điển Anh–Việt online với mục từ “record”](.github/assets/screenshot.png)](https://skypediacode.github.io/english-vietnamese-dictionary/?q=record)
+[![Ảnh chụp màn hình từ điển Anh–Việt online với mục từ “record”](.github/assets/screenshot.png)](https://tudienenvi.vercel.app/?q=record)
 
 ---
 
 ## ✨ Từ điển Anh–Việt online
 
-Trang web là trang tĩnh trên GitHub Pages. Từ điển chạy ngay trên trình duyệt, không cần máy chủ, tài khoản, quảng cáo hay theo dõi người dùng.
+Trang web là trang tĩnh được host trên Vercel. Từ điển chạy ngay trên trình duyệt, không cần máy chủ, tài khoản, quảng cáo hay theo dõi người dùng.
 
 - **Tìm kiếm tức thì, gợi ý khi gõ**: tra từ, cụm động từ và thành ngữ (không phân biệt hoa thường), điều hướng bằng bàn phím.
 - **Mục từ đầy đủ**: phiên âm IPA (ghi UK/US khi dữ liệu có), từ loại, các nghĩa tiếng Việt đánh số và câu ví dụ cho từng nghĩa.
 - **Phát âm** bằng giọng đọc sẵn có của trình duyệt (Web Speech API), có giọng Anh–Anh và Anh–Mỹ nếu thiết bị hỗ trợ.
-- **Liên kết chia sẻ**: mỗi mục từ có URL riêng, ví dụ [`?q=give+up`](https://skypediacode.github.io/english-vietnamese-dictionary/?q=give+up).
+- **Liên kết chia sẻ**: mỗi mục từ có URL riêng, ví dụ [`?q=give+up`](https://tudienenvi.vercel.app/?q=give+up).
 - **Gợi ý khi không tìm thấy**: dạng gốc có trong từ điển (vd. *happier → happy*) và các từ gần giống.
 - **Cụm từ liên quan**: các cụm bắt đầu bằng từ đang tra (vd. *give → give up, give in…*).
 - **Dùng ngoại tuyến (tùy chọn)**: tải từ điển một lần (~28 MB) để tra không cần mạng.
@@ -239,4 +238,4 @@ Cơ sở dữ liệu và kho mã nguồn được cấp phép theo **[Creative C
 
 **Tác giả**: [Skypedia](mailto:skypediacode@gmail.com)
 
-**📊 [Thống kê](stats.md) · 📄 [Schema](schema.sql) · 🌐 [Từ điển online](https://skypediacode.github.io/english-vietnamese-dictionary/)**
+**📊 [Thống kê](stats.md) · 📄 [Schema](schema.sql) · 🌐 [Từ điển online](https://tudienenvi.vercel.app/)**

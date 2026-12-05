@@ -4,26 +4,25 @@
 
 A free, open-source **English–Vietnamese dictionary**, available both as a **fast online dictionary** and as a **downloadable SQLite database** for developers. It contains 106,555 English words and expressions, 177,683 word senses with Vietnamese definitions, an English example sentence for every sense, and IPA pronunciation for every headword.
 
-### 🔎 [Open the online dictionary → skypediacode.github.io/english-vietnamese-dictionary](https://skypediacode.github.io/english-vietnamese-dictionary/)
+### 🔎 [Open the online dictionary → tudienenvi.vercel.app](https://tudienenvi.vercel.app/)
 
-[![Deploy website](https://github.com/skypediacode/english-vietnamese-dictionary/actions/workflows/pages.yml/badge.svg)](https://github.com/skypediacode/english-vietnamese-dictionary/actions/workflows/pages.yml)
 ![Entries](https://img.shields.io/badge/entries-106%2C555-green)
 ![Senses](https://img.shields.io/badge/senses-177%2C683-orange)
 ![IPA](https://img.shields.io/badge/IPA%20coverage-100%25-green)
 ![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)
 
-[![Screenshot of the English–Vietnamese online dictionary showing the entry “record”](.github/assets/screenshot.png)](https://skypediacode.github.io/english-vietnamese-dictionary/?q=record)
+[![Screenshot of the English–Vietnamese online dictionary showing the entry “record”](.github/assets/screenshot.png)](https://tudienenvi.vercel.app/?q=record)
 
 ---
 
 ## ✨ Online dictionary
 
-The website is a static page on GitHub Pages. The dictionary runs in your browser, with no server, account, ads or tracking.
+The website is a static page hosted on Vercel. The dictionary runs in your browser, with no server, account, ads or tracking.
 
 - **Instant search with autocomplete**: case-insensitive lookup of words, phrasal verbs and idioms, with keyboard navigation.
 - **Complete entries**: IPA (with UK/US labels where the data has them), part of speech, numbered Vietnamese senses and an example sentence for each sense.
 - **Pronunciation audio** from your browser's built-in voices (Web Speech API), with British and American English where available.
-- **Shareable links**: every entry has its own URL, for example [`?q=give+up`](https://skypediacode.github.io/english-vietnamese-dictionary/?q=give+up).
+- **Shareable links**: every entry has its own URL, for example [`?q=give+up`](https://tudienenvi.vercel.app/?q=give+up).
 - **Suggestions for missing words**: existing base forms (e.g. *happier → happy*) and nearby headwords.
 - **Related expressions**: phrases that start with the headword (e.g. *give → give up, give in…*).
 - **Optional offline mode**: download the dictionary once (~28 MB) and look up words without a connection.
@@ -241,4 +240,4 @@ The database and repository are licensed under **[Creative Commons Attribution-S
 
 **Author**: [Skypedia](mailto:skypediacode@gmail.com)
 
-**📊 [Statistics](stats.md) · 📄 [Schema](schema.sql) · 🌐 [Online dictionary](https://skypediacode.github.io/english-vietnamese-dictionary/)**
+**📊 [Statistics](stats.md) · 📄 [Schema](schema.sql) · 🌐 [Online dictionary](https://tudienenvi.vercel.app/)**

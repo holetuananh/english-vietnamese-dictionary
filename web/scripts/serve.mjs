@@ -1,8 +1,8 @@
-// Minimal static server for web/dist that mimics GitHub Pages:
-// - the site lives under /english-vietnamese-dictionary/
+// Minimal static server for web/dist that mimics a static host (Vercel, GitHub Pages):
+// - the site is served from the root, like https://tudienenvi.vercel.app/
 // - HTTP Range requests return 206 on the raw bytes
 // - other requests (including HEAD) are gzip-encoded when the client accepts it,
-//   so Content-Length is the compressed size, exactly like GitHub Pages
+//   so Content-Length is the compressed size, as on GitHub Pages
 //   (images are left uncompressed)
 //   node scripts/serve.mjs [port]
 import fs from 'node:fs';
@@ -18,7 +18,6 @@ const gzipped = (file) => {
 };
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const BASE = '/english-vietnamese-dictionary/';
 const port = Number(process.argv[2]) || 8080;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css',
@@ -29,14 +28,9 @@ const TYPES = {
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
-  if (url.pathname === '/') return res.writeHead(302, { Location: BASE }).end();
-  let file = null;
-  if (url.pathname.startsWith(BASE)) {
-    const rel = decodeURIComponent(url.pathname.slice(BASE.length)) || 'index.html';
-    file = path.join(dist, rel);
-    if (!file.startsWith(dist)) file = null;
-    else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  }
+  let file = path.join(dist, decodeURIComponent(url.pathname.slice(1)) || 'index.html');
+  if (!file.startsWith(dist)) file = null;
+  else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   let status = 200;
   if (!file || !fs.existsSync(file)) {
     file = path.join(dist, '404.html');
@@ -64,4 +58,4 @@ http.createServer((req, res) => {
   res.writeHead(status, { ...headers, 'Content-Length': size });
   if (req.method === 'HEAD') return res.end();
   fs.createReadStream(file).pipe(res);
-}).listen(port, () => console.log(`http://localhost:${port}${BASE}`));
+}).listen(port, () => console.log(`http://localhost:${port}/`));

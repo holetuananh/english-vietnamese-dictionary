@@ -6,7 +6,7 @@ Thank you for helping improve the English–Vietnamese dictionary. / Cảm ơn b
 
 The quickest way to help is to report wrong or missing data:
 
-1. Look the word up in the [online dictionary](https://skypediacode.github.io/english-vietnamese-dictionary/).
+1. Look the word up in the [online dictionary](https://tudienenvi.vercel.app/).
 2. Open a **[Dictionary data correction](https://github.com/skypediacode/english-vietnamese-dictionary/issues/new?template=data-correction.yml)** issue with the headword, the current text and your proposed correction.
 
 Please give a source for corrections where possible. All contributed data is published under [CC BY-SA 4.0](LICENSE), so only submit text you wrote yourself or that is compatibly licensed. Do not copy from copyrighted dictionaries.
@@ -31,7 +31,7 @@ cd web
 npm ci
 npm run build:db   # derive the web database from ../dictionary_en_vi.db (Python 3)
 npm run build      # build web/dist
-npm run serve      # http://localhost:8080/english-vietnamese-dictionary/
+npm run serve      # http://localhost:8080/
 npm test           # end-to-end checks in headless Chrome
 ```
 

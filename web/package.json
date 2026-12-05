@@ -2,7 +2,7 @@
   "name": "english-vietnamese-dictionary-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Static English–Vietnamese online dictionary (GitHub Pages) powered by SQLite WebAssembly.",
+  "description": "Static English–Vietnamese online dictionary (Vercel) powered by SQLite WebAssembly.",
   "license": "CC-BY-SA-4.0",
   "type": "module",
   "scripts": {
